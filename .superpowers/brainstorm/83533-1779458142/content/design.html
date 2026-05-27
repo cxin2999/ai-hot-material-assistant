@@ -1,0 +1,107 @@
+<h2>设计方案总览</h2>
+<p class="subtitle">单文件 HTML + Node.js 后端，紧凑型列表布局</p>
+
+<div class="section">
+  <h3>架构概览</h3>
+  <div class="mockup">
+    <div class="mockup-body" style="padding:20px;text-align:center;">
+      <div style="display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;">
+        <div style="background:#1a2a3a;border:1px solid #4af;border-radius:8px;padding:16px 20px;">
+          <div style="color:#4af;font-weight:600;font-size:15px;">浏览器</div>
+          <div style="color:#aaa;font-size:12px;margin-top:4px;">index.html</div>
+          <div style="color:#888;font-size:11px;margin-top:4px;">日期选择 + 热点列表<br/>编辑素材 + 文件拖放<br/>保存/恢复</div>
+        </div>
+        <div style="color:#666;font-size:24px;">→</div>
+        <div style="background:#1a2a1a;border:1px solid #4a4;border-radius:8px;padding:16px 20px;">
+          <div style="color:#4a4;font-weight:600;font-size:15px;">Node.js 后端</div>
+          <div style="color:#aaa;font-size:12px;margin-top:4px;">server.js</div>
+          <div style="color:#888;font-size:11px;margin-top:4px;">API 代理（绕过403）<br/>文件移动/重命名<br/>JSON 读写</div>
+        </div>
+        <div style="color:#666;font-size:24px;">→</div>
+        <div style="background:#2a1a1a;border:1px solid #a44;border-radius:8px;padding:16px 20px;">
+          <div style="color:#a44;font-weight:600;font-size:15px;">文件系统</div>
+          <div style="color:#aaa;font-size:12px;margin-top:4px;">material/AI-HOT-YYYY-MM-DD/</div>
+          <div style="color:#888;font-size:11px;margin-top:4px;">1-xxx.png, 2-yyy.mp4<br/>materials.json</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>数据流</h3>
+  <ol>
+    <li><strong>获取热点</strong>：浏览器 → Node.js(/api/hot?date=2026-05-21) → aihot API → 返回 JSON</li>
+    <li><strong>保存素材</strong>：浏览器收集选中项 + 文本 + 文件引用 → POST /api/save → 服务端移动文件 + 写入 materials.json</li>
+    <li><strong>恢复编辑</strong>：选择日期时检查 materials.json 是否存在 → 存在则加载之前的编辑状态</li>
+  </ol>
+</div>
+
+<div class="section">
+  <h3>界面结构（方案 A 紧凑列表）</h3>
+  <div class="mockup">
+    <div class="mockup-header">界面线框</div>
+    <div class="mockup-body" style="padding:16px;background:#0d0d0d;">
+      <div style="border:1px dashed #555;padding:8px 12px;margin-bottom:8px;display:flex;gap:8px;align-items:center;border-radius:4px;">
+        <span style="color:#aaa;">📅</span>
+        <div style="background:#1a1a1a;color:#ddd;padding:6px 10px;border-radius:4px;">2026-05-21</div>
+        <div class="mock-button" style="margin:0;">获取热点</div>
+        <span style="color:#666;font-size:11px;margin-left:auto;">已保存 3 条素材</span>
+      </div>
+      <div style="border:1px dashed #555;padding:12px;margin-bottom:4px;border-radius:4px;display:flex;gap:10px;">
+        <input type="checkbox" checked style="flex-shrink:0;">
+        <div style="flex:1;min-width:0;">
+          <div style="color:#6af;font-size:12px;">Qwen：Blog · <a href="#" style="color:#4af;">原文 ↗</a></div>
+          <div style="color:#ddd;font-size:14px;font-weight:600;">Qwen3.7：智能体前沿</div>
+          <div style="color:#999;font-size:12px;">Qwen Studio推出Qwen3.7模型...</div>
+        </div>
+        <div style="width:280px;flex-shrink:0;">
+          <div style="background:#111;border:1px solid #444;border-radius:4px;padding:6px;margin-bottom:4px;">
+            <textarea style="width:100%;background:transparent;color:#ccc;border:none;font-size:11px;">Qwen：Blog · Qwen3.7：智能体前沿 · Qwen Studio推出...</textarea>
+          </div>
+          <div style="border:1px dashed #555;border-radius:4px;padding:8px;text-align:center;color:#666;font-size:11px;">📎 拖放文件到此处 | 已拖放: 1-image.png</div>
+        </div>
+      </div>
+      <div style="border:1px dashed #555;padding:12px;margin-bottom:8px;border-radius:4px;display:flex;gap:10px;">
+        <input type="checkbox" style="flex-shrink:0;">
+        <div style="flex:1;min-width:0;">
+          <div style="color:#6af;font-size:12px;">X：Kling AI · <a href="#" style="color:#4af;">原文 ↗</a></div>
+          <div style="color:#ddd;font-size:14px;font-weight:600;">Kling AI推出全球首个原生4K视频生成模型</div>
+          <div style="color:#999;font-size:12px;">4月23日，Kling AI正式推出...</div>
+        </div>
+        <div style="width:280px;flex-shrink:0;">
+          <div style="background:#111;border:1px solid #444;border-radius:4px;padding:6px;margin-bottom:4px;">
+            <textarea style="width:100%;background:transparent;color:#ccc;border:none;font-size:11px;">素材文字...</textarea>
+          </div>
+          <div style="border:1px dashed #555;border-radius:4px;padding:8px;text-align:center;color:#666;font-size:11px;">📎 拖放文件到此处</div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="mock-button" style="background:#2d8a4e;">确认保存素材</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>关键设计决策</h3>
+  <table style="width:100%;border-collapse:collapse;">
+    <tr><td style="color:#aaa;padding:6px 0;">技术栈</td><td>单文件 HTML (原生 JS + CSS) + Node.js (原生 http 模块，零依赖)</td></tr>
+    <tr><td style="color:#aaa;padding:6px 0;">API 代理</td><td>后端代理 aihot API，添加浏览器 User-Agent 头绕过 403</td></tr>
+    <tr><td style="color:#aaa;padding:6px 0;">文件存储</td><td>material/AI-HOT-YYYY-MM-DD/ 下：序号重命名文件 + materials.json</td></tr>
+    <tr><td style="color:#aaa;padding:6px 0;">状态恢复</td><td>选择日期时自动检查 materials.json，加载之前的勾选/文字/文件</td></tr>
+    <tr><td style="color:#aaa;padding:6px 0;">文件预览</td><td>图片显示缩略图，视频/音频用 HTML5 播放器，其他文件显示文件名</td></tr>
+    <tr><td style="color:#aaa;padding:6px 0;">默认素材文字</td><td>sourceName · title · summary 用 " · " 拼接，可自由修改</td></tr>
+  </table>
+</div>
+
+<div class="section">
+  <h3>API 端点设计</h3>
+  <div style="background:#111;border:1px solid #333;border-radius:6px;padding:14px;font-family:monospace;font-size:13px;">
+    <div style="color:#4af;margin-bottom:6px;">GET /api/hot?date=2026-05-21</div>
+    <div style="color:#888;margin-bottom:14px;">→ 代理请求 aihot API，返回热点数据 + 该日期已有的素材编辑状态</div>
+    <div style="color:#4af;margin-bottom:6px;">POST /api/save</div>
+    <div style="color:#888;margin-bottom:4px;">Body: { date, materials: [{ id, selected, text, files: ["/path/file.png"] }] }</div>
+    <div style="color:#888;">→ 移动文件 → 重命名 → 写 materials.json → 返回结果</div>
+  </div>
+</div>

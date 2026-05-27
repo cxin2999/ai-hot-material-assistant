@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI热点素材助手</title>
+<style>
+  /* ===== CSS Variables (Dark Theme) ===== */
+  :root {
+    --bg: #0d0d0d;
+    --surface: #1a1a1a;
+    --surface2: #222;
+    --border: #333;
+    --text: #ddd;
+    --text2: #999;
+    --text3: #666;
+    --accent: #4a9eff;
+    --accent-dim: #2a6ecc;
+    --green: #2d8a4e;
+    --green-dim: #1f6b38;
+    --red: #c44;
+    --radius: 6px;
+  }
+
+  /* ===== Base Styles ===== */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* ===== Toolbar ===== */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+  }
+
+  .toolbar h1 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .toolbar .icon {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .toolbar input[type="date"] {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .toolbar input[type="date"]:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .toolbar input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8);
+    cursor: pointer;
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 7px 18px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, opacity 0.15s;
+    font-family: inherit;
+  }
+
+  .btn-accent:hover {
+    background: var(--accent-dim);
+  }
+
+  .btn-accent:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .toolbar .status {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--text2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn-save {
+    background: var(--green);
+    color: #fff;
+    border: none;
+    padding: 7px 24px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, opacity 0.15s;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .btn-save:hover { background: var(--green-dim); }
+
+  .btn-save:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-copy {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 16px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .btn-copy:hover { background: var(--border); }
+
+  /* ===== Section Label ===== */
+  .section-label {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    padding: 12px 4px 6px;
+    margin: 16px 0 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ===== Item Row ===== */
+  .item-row {
+    display: flex;
+    gap: 14px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    transition: border-color 0.15s;
+  }
+
+  .item-row.selected {
+    border-color: var(--accent);
+  }
+
+  .item-row .item-checkbox {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  /* ===== Item Info ===== */
+  .item-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .item-source {
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .item-source .source-name {
+    font-weight: 500;
+  }
+
+  .item-source .source-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 12px;
+    opacity: 0.8;
+    transition: opacity 0.15s;
+  }
+
+  .item-source .source-link:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
+  .item-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+
+  .item-summary {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.5;
+    word-break: break-word;
+  }
+
+  .file-previews {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    align-items: flex-start;
+  }
+
+  .preview-thumb {
+    max-width: 600px;
+    max-height: 450px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  .preview-thumb:hover {
+    transform: scale(1.05);
+  }
+
+  .preview-video {
+    width: 160px;
+    height: 90px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: #000;
+  }
+
+  .preview-audio {
+    width: 260px;
+    height: 36px;
+    border-radius: 4px;
+  }
+
+  .preview-file {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--text2);
+    text-decoration: none;
+  }
+
+  .preview-file:hover {
+    color: var(--accent);
+  }
+
+  /* ===== Item Editor ===== */
+  .item-editor {
+    width: 340px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .item-editor .material-text {
+    width: 100%;
+    min-height: 200px;
+    padding: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-size: 13px;
+    font-family: inherit;
+    line-height: 1.5;
+    resize: vertical;
+    transition: border-color 0.15s;
+  }
+
+  .item-editor .material-text:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .btn-tts {
+    background: var(--surface2);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: inherit;
+    align-self: flex-start;
+  }
+
+  .btn-tts:hover { background: var(--border); }
+
+  .btn-tts:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .item-editor .material-text::placeholder {
+    color: var(--text3);
+  }
+
+  /* ===== Drop Zone ===== */
+  .drop-zone {
+    min-height: 64px;
+    padding: 12px;
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .drop-zone.drag-over {
+    border-color: var(--accent);
+    background: rgba(74, 158, 255, 0.06);
+  }
+
+  .drop-zone .drop-hint {
+    font-size: 12px;
+    color: var(--text3);
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .drop-zone.has-items .drop-hint {
+    display: none;
+  }
+
+  /* ===== File Tag ===== */
+  .file-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: var(--text2);
+    line-height: 1.5;
+    max-width: 100%;
+  }
+
+  .file-tag .file-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 120px;
+  }
+
+  .file-tag .file-remove {
+    background: none;
+    border: none;
+    color: var(--red);
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+    flex-shrink: 0;
+    transition: opacity 0.15s;
+    font-family: inherit;
+  }
+
+  .file-tag .file-remove:hover {
+    opacity: 0.7;
+  }
+
+  .file-tag .file-preview {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* ===== Loading State ===== */
+  .loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    color: var(--text2);
+  }
+
+  .loading-state .spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 16px;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .loading-state p {
+    font-size: 14px;
+  }
+
+  /* ===== Empty State ===== */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    color: var(--text2);
+  }
+
+  .empty-state .empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+
+  .empty-state p {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .empty-state .empty-hint {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 8px;
+  }
+
+  /* ===== Error State ===== */
+  .error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    color: var(--red);
+  }
+
+  .error-state .error-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+
+  .error-state p {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .error-state .error-detail {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 8px;
+    max-width: 400px;
+    text-align: center;
+  }
+
+  .error-state .btn-retry {
+    margin-top: 16px;
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 18px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    font-family: inherit;
+  }
+
+  .error-state .btn-retry:hover {
+    border-color: var(--accent);
+  }
+
+  /* ===== Toast Notifications ===== */
+  #toastContainer {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+
+  .toast {
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    animation: toastIn 0.3s ease-out;
+    pointer-events: auto;
+    max-width: 360px;
+    word-break: break-word;
+  }
+
+  .toast.success {
+    background: var(--green);
+  }
+
+  .toast.error {
+    background: var(--red);
+  }
+
+  .toast.info {
+    background: var(--accent);
+  }
+
+  @keyframes toastIn {
+    from {
+      opacity: 0;
+      transform: translateX(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 800px) {
+    body {
+      padding: 12px;
+    }
+
+    .toolbar {
+      flex-wrap: wrap;
+    }
+
+    .toolbar h1 {
+      font-size: 16px;
+    }
+
+    .toolbar .status {
+      margin-left: 0;
+      width: 100%;
+      text-align: right;
+    }
+
+    .item-row {
+      flex-direction: column;
+    }
+
+    .item-editor {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .toolbar {
+      gap: 8px;
+      padding: 12px;
+    }
+
+    .item-row {
+      padding: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span class="icon">&#x1F525;</span>
+  <h1>AI热点素材</h1>
+  <input type="date" id="datePicker">
+  <button class="btn-accent" id="fetchBtn">获取热点</button>
+  <span class="status" id="statusText"></span>
+  <button class="btn-save" id="saveBtn" style="display:none;">确认保存素材</button>
+  <button class="btn-copy" id="copyBtn" style="display:none;">复制口播稿</button>
+</div>
+
+<div id="mainContent">
+  <div class="empty-state">
+    <div class="empty-icon">&#x1F4E1;</div>
+    <p>选择日期，点击"获取热点"开始收集素材</p>
+    <p class="empty-hint">支持拖放图片、视频等文件到素材卡片中</p>
+  </div>
+</div>
+
+<template id="itemTemplate">
+  <div class="item-row">
+    <input type="checkbox" class="item-checkbox">
+    <div class="item-info">
+      <div class="item-source">
+        <span class="source-name"></span>
+        <a class="source-link" href="#" target="_blank" rel="noopener">原文 &#x2197;</a>
+      </div>
+      <div class="item-title"></div>
+      <div class="item-summary"></div>
+    </div>
+    <div class="item-editor">
+      <textarea class="material-text" placeholder="素材文字..."></textarea>
+      <div class="drop-zone">
+        <span class="drop-hint">拖放文件到此处</span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="sectionTemplate">
+  <div class="section-label"></div>
+</template>
+
+<div id="toastContainer"></div>
+
+<script>
+const state = {
+  date: '',
+  sections: [],
+  itemMap: new Map(),
+  savedFiles: {},
+  pendingFiles: {},
+};
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
+
+/* ===== Helpers ===== */
+function escHtml(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function showToast(msg, isError) {
+  const el = document.createElement('div');
+  el.className = 'toast ' + (isError ? 'error' : 'success');
+  el.textContent = msg;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(function () { el.remove(); }, 3000);
+}
+
+/* ===== Date Picker ===== */
+function initDatePicker() {
+  var d = new Date();
+  d.setDate(d.getDate() - 1);
+  var yyyy = d.getFullYear();
+  var mm = String(d.getMonth() + 1).padStart(2, '0');
+  var dd = String(d.getDate()).padStart(2, '0');
+  var val = yyyy + '-' + mm + '-' + dd;
+  document.getElementById('datePicker').value = val;
+  state.date = val;
+}
+
+/* ===== Fetch Hot Data ===== */
+async function fetchHotData() {
+  var date = document.getElementById('datePicker').value;
+  state.date = date;
+
+  document.getElementById('mainContent').innerHTML =
+    '<div class="loading-state"><div class="spinner"></div><p>正在获取热点数据...</p></div>';
+  document.getElementById('saveBtn').style.display = 'none';
+  document.getElementById('copyBtn').style.display = 'none';
+  document.getElementById('fetchBtn').disabled = true;
+
+  try {
+    var res = await fetch('/api/hot?date=' + encodeURIComponent(date));
+    if (!res.ok) throw new Error('请求失败 (' + res.status + ')');
+    var data = await res.json();
+
+    state.sections = data.sections || [];
+    state.itemMap.clear();
+
+    state.sections.forEach(function (section) {
+      var usedIds = {};
+      var safeSection = section.label.replace(/[^a-zA-Z0-9一-鿿㐀-䶿_-]/g, '_');
+      (section.items || []).forEach(function (item, idx) {
+        var title = item.title || '';
+        var shortTitle = title.length > 15 ? title.slice(0, 15) + '...' : title;
+        var safeTitle = shortTitle.replace(/[^a-zA-Z0-9一-鿿㐀-䶿_-]/g, '_');
+        var baseId = safeSection + '__' + safeTitle;
+        var id = baseId;
+        // Handle duplicates
+        if (usedIds[baseId] !== undefined) {
+          usedIds[baseId]++;
+          id = baseId + '_' + usedIds[baseId];
+        } else {
+          usedIds[baseId] = 0;
+        }
+        item._id = id;
+        item._selected = item._selected || false;
+        var defaultText = ((item.title || '') + '，' + (item.summary || '')).replace(/[\u{1F600}-\u{1FAFF}\u{2600}-\u{27FF}\u{2300}-\u{23FF}\u{2B50}\u{2B55}\u{200D}\u{FE0F}\u{20E3}\u{FE0F}\u{200D}]/gu, '');
+        item._materialText = item._materialText || defaultText;
+        item._files = item._files || [];
+        state.itemMap.set(id, item);
+      });
+    });
+
+    renderSections();
+    document.getElementById('saveBtn').style.display = '';
+    document.getElementById('copyBtn').style.display = '';
+    updateStatus();
+  } catch (err) {
+    document.getElementById('mainContent').innerHTML =
+      '<div class="error-state">' +
+        '<div class="error-icon">⚠</div>' +
+        '<p>获取数据失败</p>' +
+        '<p class="error-detail">' + escHtml(err.message) + '</p>' +
+      '</div>';
+    showToast('获取数据失败: ' + err.message, true);
+  } finally {
+    document.getElementById('fetchBtn').disabled = false;
+  }
+}
+
+/* ===== Render Sections ===== */
+function renderSections() {
+  var container = document.getElementById('mainContent');
+  var html = '';
+
+  for (var si = 0; si < state.sections.length; si++) {
+    var section = state.sections[si];
+    html += '<div class="section-label">' + escHtml(section.label) + '</div>';
+
+    var items = section.items || [];
+    for (var ii = 0; ii < items.length; ii++) {
+      var item = items[ii];
+      var id = item._id;
+      var selected = item._selected;
+      var sourceName = item.sourceName || '';
+      var sourceUrl = item.sourceUrl || '#';
+      var title = item.title || '';
+      var summary = item.summary || '';
+      var savedFiles = item._files || [];
+      var pendingFiles = state.pendingFiles[id] || [];
+      var hasFiles = savedFiles.length > 0 || pendingFiles.length > 0;
+
+      html += '<div class="item-row' + (selected ? ' selected' : '') + '" data-id="' + escHtml(id) + '">';
+
+      // Checkbox
+      html += '<input type="checkbox" class="item-checkbox" data-id="' + escHtml(id) + '"' +
+        (selected ? ' checked' : '') + '>';
+
+      // Info
+      html += '<div class="item-info">';
+      html += '<div class="item-source">';
+      html += '<span class="source-name">' + escHtml(sourceName) + '</span>';
+      html += '<a class="source-link" href="' + escHtml(sourceUrl) + '" target="_blank" rel="noopener">原文 ↗</a>';
+      html += '</div>';
+      html += '<div class="item-title">' + escHtml(title) + '</div>';
+      html += '<div class="item-summary">' + escHtml(summary) + '</div>';
+
+      // File previews under summary
+      if (savedFiles.length > 0 || pendingFiles.length > 0) {
+        html += '<div class="file-previews">';
+        // Saved files
+        for (var sfi = 0; sfi < savedFiles.length; sfi++) {
+          var sf = savedFiles[sfi];
+          var sfUrl = '/api/materials-file?date=' + encodeURIComponent(state.date) +
+            '&file=' + encodeURIComponent(sf);
+          var ext = (sf.split('.').pop() || '').toLowerCase();
+          if (['png','jpg','jpeg','gif','webp','svg','avif'].indexOf(ext) !== -1) {
+            html += '<a href="' + escHtml(sfUrl) + '" target="_blank"><img class="preview-thumb" src="' + escHtml(sfUrl) + '" alt="' + escHtml(sf) + '"></a>';
+          } else if (['mp4','webm','mov','mkv'].indexOf(ext) !== -1) {
+            html += '<video class="preview-video" src="' + escHtml(sfUrl) + '" controls preload="metadata"></video>';
+          } else if (['mp3','wav','ogg'].indexOf(ext) !== -1) {
+            html += '<audio class="preview-audio" src="' + escHtml(sfUrl) + '" controls preload="metadata"></audio>';
+          } else {
+            html += '<a href="' + escHtml(sfUrl) + '" target="_blank" class="preview-file">' + escHtml(sf) + '</a>';
+          }
+        }
+        // Pending files
+        for (var pfi2 = 0; pfi2 < pendingFiles.length; pfi2++) {
+          var pf2 = pendingFiles[pfi2];
+          if (pf2.preview) {
+            if (pf2.file.type.indexOf('image/') === 0) {
+              html += '<img class="preview-thumb" src="' + escHtml(pf2.preview) + '" alt="' + escHtml(pf2.name) + '">';
+            } else if (pf2.file.type.indexOf('video/') === 0) {
+              html += '<video class="preview-video" src="' + escHtml(pf2.preview) + '" controls preload="metadata"></video>';
+            } else if (pf2.file.type.indexOf('audio/') === 0) {
+              html += '<audio class="preview-audio" src="' + escHtml(pf2.preview) + '" controls preload="metadata"></audio>';
+            }
+          } else {
+            html += '<span class="preview-file">' + escHtml(pf2.name) + '</span>';
+          }
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+
+      // Editor — only visible when selected
+      if (selected) {
+        html += '<div class="item-editor">';
+        html += '<textarea class="material-text" data-id="' + escHtml(id) +
+          '" placeholder="素材文字...">' + escHtml(item._materialText) + '</textarea>';
+
+        // TTS button
+        html += '<button class="btn-tts" data-id="' + escHtml(id) +
+          '" title="生成音频素材">🎤 生成音频</button>';
+
+        // Drop zone
+        html += '<div class="drop-zone' + (hasFiles ? ' has-items' : '') + '" data-id="' + escHtml(id) + '">';
+
+        // Saved files
+        for (var fi = 0; fi < savedFiles.length; fi++) {
+          var f = savedFiles[fi];
+          var furl = '/api/materials-file?date=' + encodeURIComponent(state.date) +
+            '&file=' + encodeURIComponent(f);
+          html += '<span class="file-tag">';
+          html += '<a href="' + escHtml(furl) + '" target="_blank" class="file-name" rel="noopener">' +
+            escHtml(f) + '</a>';
+          html += '<button class="file-remove" data-id="' + escHtml(id) +
+            '" data-file="' + escHtml(f) + '" data-type="saved">×</button>';
+          html += '</span>';
+        }
+
+        // Pending files
+        for (var pfi = 0; pfi < pendingFiles.length; pfi++) {
+          var pf = pendingFiles[pfi];
+          html += '<span class="file-tag">';
+          if (pf.preview) {
+            html += '<img class="file-preview" src="' + escHtml(pf.preview) + '" alt="">';
+          }
+          html += '<span class="file-name">' + escHtml(pf.name) + '</span>';
+          html += '<button class="file-remove" data-id="' + escHtml(id) +
+            '" data-file="' + escHtml(pf.name) + '" data-type="pending">×</button>';
+          html += '</span>';
+        }
+
+        // Hint
+        if (!hasFiles) {
+          html += '<span class="drop-hint">拖放文件到此处</span>';
+        }
+
+        html += '</div>'; // end drop-zone
+        html += '</div>'; // end item-editor
+      }
+      html += '</div>'; // end item-row
+    }
+  }
+
+  if (!html) {
+    html = '<div class="empty-state">' +
+      '<div class="empty-icon">📡</div>' +
+      '<p>选择日期，点击“获取热点”开始收集素材</p>' +
+      '<p class="empty-hint">支持拖放图片、视频等文件到素材卡片中</p>' +
+      '</div>';
+  }
+
+  container.innerHTML = html;
+}
+
+/* ===== Update Status ===== */
+function updateStatus() {
+  var selected = 0;
+  var files = 0;
+  var total = 0;
+
+  for (var si = 0; si < state.sections.length; si++) {
+    var items = state.sections[si].items || [];
+    for (var ii = 0; ii < items.length; ii++) {
+      var item = items[ii];
+      total++;
+      if (item._selected) selected++;
+      files += (item._files || []).length;
+      files += (state.pendingFiles[item._id] || []).length;
+    }
+  }
+
+  var parts = ['共 ' + total + ' 条'];
+  if (selected > 0) parts.push('已选 ' + selected + ' 条');
+  if (files > 0) parts.push(files + ' 个文件');
+  document.getElementById('statusText').textContent = parts.join(' · ');
+}
+
+/* ===== File Handling ===== */
+var MAX_FILE_SIZE = 500 * 1024 * 1024; // 500MB
+var ALLOWED_TYPES = ['image/', 'video/', 'audio/', 'application/pdf', 'text/'];
+
+function handleFiles(id, fileList) {
+  if (!state.pendingFiles[id]) {
+    state.pendingFiles[id] = [];
+  }
+  var existing = state.pendingFiles[id];
+  var needsRender = false;
+
+  for (var i = 0; i < fileList.length; i++) {
+    var file = fileList[i];
+
+    // Size limit check
+    if (file.size > MAX_FILE_SIZE) {
+      showToast('文件 ' + file.name + ' 超过500MB限制', true);
+      continue;
+    }
+
+    // Type whitelist check
+    var typeAllowed = ALLOWED_TYPES.some(function (t) { return file.type.indexOf(t) === 0; });
+    if (!typeAllowed && file.type !== '') {
+      showToast('不支持的文件类型: ' + file.name, true);
+      continue;
+    }
+
+    // Skip duplicates (same name + size)
+    var dup = false;
+    for (var j = 0; j < existing.length; j++) {
+      if (existing[j].name === file.name && existing[j].size === file.size) {
+        dup = true;
+        break;
+      }
+    }
+    if (dup) continue;
+
+    var entry = { file: file, name: file.name, size: file.size, preview: null };
+
+    if (file.type.startsWith('image/')) {
+      (function (entry) {
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          entry.preview = e.target.result;
+          renderSections();
+          updateStatus();
+        };
+        reader.readAsDataURL(file);
+      })(entry);
+    } else if (file.type.startsWith('video/') || file.type.startsWith('audio/')) {
+      entry.preview = URL.createObjectURL(file);
+      needsRender = true;
+    } else {
+      needsRender = true;
+    }
+
+    existing.push(entry);
+  }
+
+  if (needsRender) {
+    renderSections();
+    updateStatus();
+  }
+}
+
+/* ===== Generate Audio (TTS) ===== */
+async function generateAudio(id, text) {
+  if (!text.trim()) {
+    showToast('请先输入素材文字', true);
+    return;
+  }
+
+  var btn = document.querySelector('.btn-tts[data-id="' + CSS.escape(id) + '"]');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '生成中...';
+  }
+
+  try {
+    var res = await fetch('/api/tts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: text, id: id, date: state.date }),
+    });
+
+    if (!res.ok) {
+      var err = await res.json();
+      throw new Error(err.error || 'TTS request failed');
+    }
+
+    var result = await res.json();
+    showToast('音频已生成');
+
+    // Add the generated file to the item
+    var item = state.itemMap.get(id);
+    if (!item) return;
+    if (!item._files) item._files = [];
+    if (item._files.indexOf(result.filePath) === -1) {
+      item._files.push(result.filePath);
+    }
+    renderSections();
+    updateStatus();
+  } catch (err) {
+    showToast('生成音频失败: ' + err.message, true);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '🎤 生成音频';
+    }
+  }
+}
+
+/* ===== Save Materials ===== */
+async function saveMaterials() {
+  var materials = [];
+
+  for (var si = 0; si < state.sections.length; si++) {
+    var items = state.sections[si].items || [];
+    for (var ii = 0; ii < items.length; ii++) {
+      var item = items[ii];
+      var pending = state.pendingFiles[item._id] || [];
+      if (item._selected || (item._files && item._files.length > 0) || pending.length > 0) {
+        materials.push({
+          id: item._id,
+          sourceName: item.sourceName || '',
+          title: item.title || '',
+          summary: item.summary || '',
+          sourceUrl: item.sourceUrl || '',
+          selected: item._selected,
+          materialText: item._materialText,
+          _existingFiles: item._files || [],
+        });
+      }
+    }
+  }
+
+  if (materials.length === 0) {
+    showToast('没有需要保存的素材');
+    return;
+  }
+
+  var saveBtn = document.getElementById('saveBtn');
+  saveBtn.disabled = true;
+  saveBtn.textContent = '保存中...';
+
+  try {
+    var formData = new FormData();
+    formData.append('metadata', JSON.stringify({ date: state.date, materials: materials }));
+
+    // Append pending files as file_{itemIndex}_{fileIndex}
+    var itemIndex = 0;
+    for (var si2 = 0; si2 < state.sections.length; si2++) {
+      var items2 = state.sections[si2].items || [];
+      for (var ii2 = 0; ii2 < items2.length; ii2++) {
+        var item2 = items2[ii2];
+        var pending2 = state.pendingFiles[item2._id] || [];
+        if (item2._selected || (item2._files && item2._files.length > 0) || pending2.length > 0) {
+          for (var fi = 0; fi < pending2.length; fi++) {
+            formData.append('file_' + itemIndex + '_' + fi + '_' + item2._id, pending2[fi].file);
+          }
+          itemIndex++;
+        }
+      }
+    }
+
+    var res = await fetch('/api/save', { method: 'POST', body: formData });
+    if (!res.ok) throw new Error('保存失败 (' + res.status + ')');
+
+    showToast('素材保存成功');
+    state.pendingFiles = {};
+    await fetchHotData();
+  } catch (err) {
+    showToast('保存失败: ' + err.message, true);
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = '确认保存素材';
+  }
+}
+
+/* ===== Event Binding ===== */
+function bindEvents() {
+  var mainContent = document.getElementById('mainContent');
+
+  /* --- Change events (checkbox, textarea) --- */
+  mainContent.addEventListener('change', function (e) {
+    // Checkbox
+    if (e.target.matches('.item-checkbox')) {
+      var row = e.target.closest('.item-row');
+      if (!row) return;
+      var id = row.dataset.id;
+      var item = state.itemMap.get(id);
+      if (item) {
+        item._selected = e.target.checked;
+        updateStatus();
+        renderSections(); // re-render to show/hide editor
+      }
+      return;
+    }
+
+    // Textarea
+    if (e.target.matches('.material-text')) {
+      var tid = e.target.dataset.id;
+      var tItem = state.itemMap.get(tid);
+      if (tItem) {
+        tItem._materialText = e.target.value;
+      }
+      return;
+    }
+  });
+
+  /* --- Click events (file remove, drop zone upload, retry) --- */
+  mainContent.addEventListener('click', function (e) {
+    // Retry button (error state)
+    if (e.target.matches('.btn-retry')) {
+      fetchHotData();
+      return;
+    }
+
+    // File remove button
+    var removeBtn = e.target.closest('.file-remove');
+    if (removeBtn) {
+      e.stopPropagation();
+      var rid = removeBtn.dataset.id;
+      var rFile = removeBtn.dataset.file;
+      var rType = removeBtn.dataset.type;
+      var rItem = state.itemMap.get(rid);
+      if (rItem && rType === 'saved') {
+        rItem._files = rItem._files.filter(function (f) { return f !== rFile; });
+      }
+      if (rType === 'pending' && state.pendingFiles[rid]) {
+        state.pendingFiles[rid] = state.pendingFiles[rid].filter(function (f) { return f.name !== rFile; });
+      }
+      renderSections();
+      updateStatus();
+      return;
+    }
+
+    // Drop zone click (open file picker)
+    var dropZone = e.target.closest('.drop-zone');
+    if (dropZone) {
+      var input = document.createElement('input');
+      input.type = 'file';
+      input.multiple = true;
+      input.style.display = 'none';
+      input.addEventListener('change', function () {
+        if (input.files && input.files.length > 0) {
+          handleFiles(dropZone.dataset.id, input.files);
+        }
+        input.remove();
+      });
+      document.body.appendChild(input);
+      input.click();
+      return;
+    }
+
+    // TTS button — read textarea directly to get latest text
+    if (e.target.matches('.btn-tts')) {
+      var ttsId = e.target.dataset.id;
+      var ttsItem = state.itemMap.get(ttsId);
+      if (ttsItem) {
+        var ttsTextarea = document.querySelector('.material-text[data-id="' + CSS.escape(ttsId) + '"]');
+        var currentText = ttsTextarea ? ttsTextarea.value : (ttsItem._materialText || (ttsItem.title || '') + '，' + (ttsItem.summary || ''));
+        ttsItem._materialText = currentText;
+        generateAudio(ttsId, currentText);
+      }
+    }
+  });
+
+  /* --- Drag and drop --- */
+  mainContent.addEventListener('dragover', function (e) {
+    var dz = e.target.closest('.drop-zone');
+    if (dz) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'copy';
+      dz.classList.add('drag-over');
+    }
+  });
+
+  mainContent.addEventListener('dragleave', function (e) {
+    var dz = e.target.closest('.drop-zone');
+    if (dz && !dz.contains(e.relatedTarget)) {
+      dz.classList.remove('drag-over');
+    }
+  });
+
+  mainContent.addEventListener('drop', function (e) {
+    e.preventDefault();
+    var dz = e.target.closest('.drop-zone');
+    if (dz && e.dataTransfer.files.length > 0) {
+      dz.classList.remove('drag-over');
+      handleFiles(dz.dataset.id, e.dataTransfer.files);
+    }
+  });
+}
+
+/* ===== Copy Script ===== */
+function copyScript() {
+  var texts = [];
+  for (var si = 0; si < state.sections.length; si++) {
+    var items = state.sections[si].items || [];
+    for (var ii = 0; ii < items.length; ii++) {
+      if (items[ii]._selected && items[ii]._materialText) {
+        texts.push(items[ii]._materialText);
+      }
+    }
+  }
+  if (texts.length === 0) {
+    showToast('没有已选中的素材文字');
+    return;
+  }
+  var content = texts.join('\n\n');
+  navigator.clipboard.writeText(content).then(function () {
+    showToast('已复制 ' + texts.length + ' 条文稿');
+  }).catch(function () {
+    showToast('复制失败', true);
+  });
+}
+
+/* ===== Initialization ===== */
+initDatePicker();
+document.getElementById('fetchBtn').addEventListener('click', fetchHotData);
+document.getElementById('datePicker').addEventListener('change', function () {
+  state.date = document.getElementById('datePicker').value;
+});
+document.getElementById('saveBtn').addEventListener('click', saveMaterials);
+document.getElementById('copyBtn').addEventListener('click', copyScript);
+bindEvents();
+// Auto-fetch yesterday's data on page load
+fetchHotData();
+</script>
+</body>
+</html>

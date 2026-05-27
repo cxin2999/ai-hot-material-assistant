@@ -1,0 +1,118 @@
+<h2>AI热点素材收集工具 - 界面布局方案</h2>
+<p class="subtitle">两种布局方式，各有适用场景</p>
+
+<div class="cards">
+  <div class="card" data-choice="layout-a" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-header">方案 A — 紧凑型列表布局</div>
+        <div class="mockup-body">
+          <div style="padding:12px;">
+            <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center;">
+              <div style="background:#2a2a2a;color:#aaa;padding:6px 10px;border-radius:4px;font-size:13px;">📅 2026-05-21</div>
+              <div class="mock-button" style="margin:0;">获取热点</div>
+            </div>
+            <div style="background:#1a1a1a;border:1px solid #333;border-radius:6px;padding:10px;margin-bottom:8px;">
+              <div style="display:flex;gap:8px;align-items:flex-start;">
+                <input type="checkbox" checked style="margin-top:3px;">
+                <div style="flex:1;min-width:0;">
+                  <div style="color:#6af;font-size:13px;margin-bottom:2px;">36氪 · <a href="#" style="color:#4af;">原文链接 ↗</a></div>
+                  <div style="color:#ddd;font-size:14px;font-weight:600;margin-bottom:2px;">OpenAI 发布 GPT-5，性能大幅提升</div>
+                  <div style="color:#999;font-size:12px;line-height:1.5;">OpenAI 今日正式发布 GPT-5 模型，在推理能力和多模态处理方面取得显著突破...</div>
+                </div>
+                <div style="width:260px;flex-shrink:0;">
+                  <div style="background:#111;border:1px solid #333;border-radius:4px;padding:6px;margin-bottom:4px;">
+                    <textarea style="width:100%;background:transparent;color:#ccc;border:none;font-size:11px;resize:none;height:40px;">36氪 · OpenAI 发布 GPT-5，性能大幅提升 · OpenAI 今日正式发布...</textarea>
+                  </div>
+                  <div class="placeholder" style="font-size:11px;padding:6px;text-align:center;">拖放文件到此处</div>
+                </div>
+              </div>
+            </div>
+            <div style="background:#1a1a1a;border:1px solid #333;border-radius:6px;padding:10px;margin-bottom:8px;">
+              <div style="display:flex;gap:8px;align-items:flex-start;">
+                <input type="checkbox" style="margin-top:3px;">
+                <div style="flex:1;min-width:0;">
+                  <div style="color:#6af;font-size:13px;margin-bottom:2px;">机器之心 · <a href="#" style="color:#4af;">原文链接 ↗</a></div>
+                  <div style="color:#ddd;font-size:14px;font-weight:600;margin-bottom:2px;">Google DeepMind 推出 AlphaFold 4</div>
+                  <div style="color:#999;font-size:12px;line-height:1.5;">DeepMind 最新蛋白质结构预测模型 AlphaFold 4 实现了原子级别的精度...</div>
+                </div>
+                <div style="width:260px;flex-shrink:0;">
+                  <div style="background:#111;border:1px solid #333;border-radius:4px;padding:6px;margin-bottom:4px;">
+                    <textarea style="width:100%;background:transparent;color:#ccc;border:none;font-size:11px;resize:none;height:40px;">机器之心 · Google DeepMind 推出 AlphaFold 4 · DeepMind 最新...</textarea>
+                  </div>
+                  <div class="placeholder" style="font-size:11px;padding:6px;text-align:center;">拖放文件到此处</div>
+                </div>
+              </div>
+            </div>
+            <div style="text-align:right;"><div class="mock-button" style="background:#2d8a4e;">确认保存素材</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>方案 A — 紧凑型列表</h3>
+      <p>每条热点一行，左侧展示信息 + 右侧编辑区和文件拖放。适合批量浏览和快速筛选。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="layout-b" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-header">方案 B — 宽屏卡片布局</div>
+        <div class="mockup-body">
+          <div style="padding:12px;">
+            <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center;">
+              <div style="background:#2a2a2a;color:#aaa;padding:6px 10px;border-radius:4px;font-size:13px;">📅 2026-05-21</div>
+              <div class="mock-button" style="margin:0;">获取热点</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div style="background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:14px;">
+                <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;">
+                  <input type="checkbox" checked>
+                  <div style="flex:1;">
+                    <div style="color:#6af;font-size:13px;margin-bottom:4px;">36氪 · <a href="#" style="color:#4af;">原文链接 ↗</a></div>
+                    <div style="color:#ddd;font-size:15px;font-weight:600;margin-bottom:4px;">OpenAI 发布 GPT-5</div>
+                    <div style="color:#999;font-size:12px;line-height:1.5;">OpenAI 今日正式发布 GPT-5 模型...</div>
+                  </div>
+                </div>
+                <div style="background:#111;border:1px solid #333;border-radius:4px;padding:8px;margin-bottom:6px;">
+                  <textarea style="width:100%;background:transparent;color:#ccc;border:none;font-size:11px;resize:none;height:36px;">素材文字...</textarea>
+                </div>
+                <div class="placeholder" style="font-size:11px;padding:10px;text-align:center;min-height:60px;">拖放文件到此处</div>
+              </div>
+              <div style="background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:14px;">
+                <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;">
+                  <input type="checkbox">
+                  <div style="flex:1;">
+                    <div style="color:#6af;font-size:13px;margin-bottom:4px;">机器之心 · <a href="#" style="color:#4af;">原文链接 ↗</a></div>
+                    <div style="color:#ddd;font-size:15px;font-weight:600;margin-bottom:4px;">AlphaFold 4 发布</div>
+                    <div style="color:#999;font-size:12px;line-height:1.5;">DeepMind 最新蛋白质...</div>
+                  </div>
+                </div>
+                <div style="background:#111;border:1px solid #333;border-radius:4px;padding:8px;margin-bottom:6px;">
+                  <textarea style="width:100%;background:transparent;color:#ccc;border:none;font-size:11px;resize:none;height:36px;">素材文字...</textarea>
+                </div>
+                <div class="placeholder" style="font-size:11px;padding:10px;text-align:center;min-height:60px;">拖放文件到此处</div>
+              </div>
+            </div>
+            <div style="text-align:right;margin-top:12px;"><div class="mock-button" style="background:#2d8a4e;">确认保存素材</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>方案 B — 卡片网格</h3>
+      <p>每条热点独立卡片，信息区和编辑区上下排列。空间更充裕，适合细看每条内容。</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>两者共同点</h3>
+  <ul>
+    <li>顶部日期选择器 + 获取按钮</li>
+    <li>每条热点：勾选框 + 来源名 + 原文链接(新窗口) + 可编辑素材文字 + 文件拖放区</li>
+    <li>底部保存按钮，保存后移动文件并生成 JSON</li>
+    <li>重新选择已保存的日期时，恢复之前的编辑状态</li>
+  </ul>
+</div>

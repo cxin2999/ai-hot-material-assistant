@@ -1,0 +1,7 @@
+config.json
+server.js
+service.sh
+.server.pid
+.claude/
+.superpowers/
+docs/

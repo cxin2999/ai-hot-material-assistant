@@ -1,0 +1,12 @@
+{
+  "name": "ai-hot-material-assistant",
+  "version": "1.0.0",
+  "description": "AI热点素材收集工具",
+  "scripts": {
+    "build": "node scripts/build-netlify.mjs",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^9.1.0"
+  }
+}

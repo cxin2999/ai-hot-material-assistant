@@ -1,0 +1,10 @@
+{
+  "tts": {
+    "apiKey": "sk-b0d1fxxxxxxxxxxxxxxxxxd640",
+    "voice": "cosyvoice-v3.5-flash-bailian-xxxxxxxxxxxxxxx",
+    "model": "cosyvoice-v3.5-flash",
+    "format": "wav",
+    "sample_rate": 24000,
+    "rate": "1.1"
+  }
+}
